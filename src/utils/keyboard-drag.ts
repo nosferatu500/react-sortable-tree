@@ -71,6 +71,12 @@ export interface KeyboardDragController {
   syncToDepth: (achievedDepth: number, sourceInitialDepth: number) => void
   /** Starts receiving arrow keys. Returns the matching cleanup. */
   register: () => () => void
+  /**
+   * Replaces the options the controller reads at event time. The tree calls it
+   * from a layout effect after every render, so a key press, which can only
+   * come after that effect, always sees the current props.
+   */
+  configure: (options: KeyboardDragOptions) => void
 }
 
 /** The half of a controller the module-level dispatcher talks to. */
@@ -101,8 +107,9 @@ export const treeOnNavigate: OnNavigate = (event) => {
 }
 
 export const createKeyboardDragController = (
-  options: KeyboardDragOptions
+  initialOptions: KeyboardDragOptions
 ): KeyboardDragController => {
+  let options = initialOptions
   let offset = 0
   let lastDepth: number | undefined
   let replayHover: (() => void) | undefined
@@ -162,6 +169,9 @@ export const createKeyboardDragController = (
       return () => {
         handlers.delete(handler)
       }
+    },
+    configure: (next) => {
+      options = next
     },
   }
 }

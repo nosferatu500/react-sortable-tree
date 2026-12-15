@@ -274,6 +274,59 @@ describe('depth control', () => {
   })
 })
 
+/**
+ * The keyboard controller and the drag handlers are created once per tree, so
+ * they read props at event time rather than capturing the first render's.
+ * Each test mounts with one value and changes it before dragging.
+ */
+describe('props changed after mount', () => {
+  it('nests with the arrow the current row direction calls deeper', async () => {
+    const user = userEvent.setup()
+    const onMoveNode = vi.fn()
+    const { rerender } = render(<Controlled onMoveNode={onMoveNode} />)
+    rerender(<Controlled onMoveNode={onMoveNode} rowDirection="rtl" />)
+
+    handleAt(0).focus()
+    await user.keyboard(' ')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowLeft}')
+    await user.keyboard(' ')
+
+    expect(onMoveNode.mock.lastCall![0].nextPath).toHaveLength(2)
+  })
+
+  it('announces depth with the current announcements', async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(<Controlled />)
+    rerender(<Controlled announcements={{ depth: () => 'niveau changé.' }} />)
+
+    handleAt(0).focus()
+    await user.keyboard(' ')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowRight}')
+
+    expect(liveRegion()).toMatch(/niveau changé\./)
+  })
+
+  it('limits nesting by the current maxDepth', async () => {
+    const user = userEvent.setup()
+    const onMoveNode = vi.fn()
+    const { rerender } = render(<Controlled onMoveNode={onMoveNode} />)
+    rerender(<Controlled onMoveNode={onMoveNode} maxDepth={1} />)
+
+    handleAt(0).focus()
+    await user.keyboard(' ')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowDown}')
+    await user.keyboard('{ArrowRight}')
+    await user.keyboard(' ')
+
+    expect(onMoveNode.mock.lastCall![0].nextPath).toHaveLength(1)
+  })
+})
+
 describe('coexistence with the tree’s own key handling', () => {
   it('still toggles children with space on a row', async () => {
     const user = userEvent.setup()

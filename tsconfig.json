@@ -22,6 +22,10 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "noEmit": true,
+    /* tsdown loads tsdown.config.ts with Node's own type stripping, which
+     * resolves only real file names: its import of react-compiler-plugin.ts
+     * has to spell out `.ts`. Allowed because this project is `noEmit`. */
+    "allowImportingTsExtensions": true,
     "jsx": "react-jsx"
   },
   /* `test/` is deliberately absent: it imports the built `lib/`, which does not
@@ -30,9 +34,11 @@
   "include": [
     "src",
     "oxlint.config.ts",
+    "react-compiler-plugin.ts",
     "tsdown.config.ts",
     "vitest.config.ts",
     "vitest.build.config.ts",
+    "vitest.compiled.config.ts",
     "vitest.setup.ts"
   ],
   "exclude": ["node_modules", "lib"]

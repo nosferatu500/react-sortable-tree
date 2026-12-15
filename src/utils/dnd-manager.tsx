@@ -140,36 +140,39 @@ export type GetTreeDndHandlers<TData = UnknownNodeData> =
  */
 
 /**
- * Safe Ref Merger
- * Combines multiple refs (function refs or object refs) into one.
- * Uses the refs array itself as dependency to ensure stability.
+ * Points one ref, function or object, at `handle`. A plain function rather
+ * than code inside the hook, so writing `current` is not a hook mutating its
+ * argument as far as the React Compiler can tell.
  */
-function useCombinedRefs<T>(...refs: (Ref<T> | undefined)[]) {
+const setRef = <T,>(ref: Ref<T> | undefined, handle: T | null): void => {
+  if (!ref) return
+  if (typeof ref === 'function') {
+    ref(handle)
+  } else {
+    ref.current = handle
+  }
+}
+
+/**
+ * Merges two refs, function or object, into one callback ref. Exactly two, so
+ * the dependency list is a literal the React Compiler can check; it is stable
+ * for as long as both refs are.
+ */
+function useCombinedRefs<T>(
+  first: Ref<T> | undefined,
+  second: Ref<T> | undefined
+) {
   return useCallback(
     (handle: T | null) => {
-      for (const ref of refs) {
-        if (!ref) continue
-        if (typeof ref === 'function') {
-          ref(handle)
-        } else {
-          // oxlint-disable-next-line react-hooks/immutability
-          ref.current = handle
-        }
-      }
-      // React 19: Return cleanup function (ignored in React 18)
+      setRef(first, handle)
+      setRef(second, handle)
+      // React 19 calls this cleanup on detach instead of the ref with null.
       return () => {
-        for (const ref of refs) {
-          if (!ref) continue
-          if (typeof ref === 'function') {
-            ref(null)
-          } else {
-            ref.current = null
-          }
-        }
+        setRef(first, null)
+        setRef(second, null)
       }
     },
-    // oxlint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
-    refs
+    [first, second]
   )
 }
 

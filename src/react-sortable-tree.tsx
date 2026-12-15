@@ -56,6 +56,7 @@ import {
 import { slideRows } from './utils/generic-utils'
 import {
   createKeyboardDragController,
+  type KeyboardDragOptions,
   treeOnNavigate,
 } from './utils/keyboard-drag'
 import { rowIdentity } from './utils/node-identity'
@@ -553,6 +554,39 @@ const depthMessage = <TData,>(
   params: DepthAnnouncement
 ): string => (announcements?.depth ?? defaultTreeAnnouncements.depth)(params)
 
+interface LatestValue<T> {
+  get: () => T
+  set: (next: T) => void
+}
+
+const createLatestValue = <T,>(initial: T): LatestValue<T> => {
+  let value = initial
+  return {
+    get: () => value,
+    set: (next) => {
+      value = next
+    },
+  }
+}
+
+/**
+ * Returns a getter, stable for the component's lifetime, for the value of the
+ * latest committed render.
+ *
+ * Seeded with the first render's value, so the getter works before any effect
+ * has run, then refreshed in a layout effect, which lands before any pointer
+ * or key event. It does the job of a ref, but a ref read inside a function
+ * that is handed to another function during render is something the React
+ * Compiler cannot prove safe, and it gives up on the whole component.
+ */
+const useLatestValue = <T,>(value: T): (() => T) => {
+  const [holder] = useState(() => createLatestValue(value))
+  useIsomorphicLayoutEffect(() => {
+    holder.set(value)
+  })
+  return holder.get
+}
+
 interface TreeRowProps<TData> {
   /**
    * The flattened row. A single object rather than its parts spread out, because
@@ -862,17 +896,13 @@ const ReactSortableTreeInner = <TData,>(
   const latestRef = useRef({
     getNodeKey,
     shouldCopyOnOutsideDrop,
-    rowDirection,
     onDrop,
-    announcements,
   })
   useIsomorphicLayoutEffect(() => {
     latestRef.current = {
       getNodeKey,
       shouldCopyOnOutsideDrop,
-      rowDirection,
       onDrop,
-      announcements,
     }
   })
 
@@ -883,24 +913,21 @@ const ReactSortableTreeInner = <TData,>(
    */
   const manager = useDragDropManager()
   const announce = useDragDropAnnounce()
-  /*
-   * `react-hooks/refs` flags `isRtl` for reading a ref inside a function handed
-   * to another function during render. It cannot see that these callbacks are
-   * only ever invoked from a key event — the same shape as `getDndHandlers`
-   * below, and covered by the keyboard drag-and-drop tests.
-   */
-  // oxlint-disable-next-line react-hooks/refs
+  const keyboardDragOptions: KeyboardDragOptions = {
+    isKeyboardDragging: () => isKeyboardDrag(manager),
+    isRtl: () => rowDirection === 'rtl',
+    announce,
+    describeDepth: (params) => depthMessage(announcements, params),
+  }
   const [keyboardDrag] = useState(() =>
-    createKeyboardDragController({
-      isKeyboardDragging: () => isKeyboardDrag(manager),
-      isRtl: () => latestRef.current.rowDirection === 'rtl',
-      announce,
-      // Through the ref, not captured: the controller is created once and lives
-      // as long as the tree, while the prop it reads can change on any render.
-      describeDepth: (params) =>
-        depthMessage(latestRef.current.announcements, params),
-    })
+    createKeyboardDragController(keyboardDragOptions)
   )
+  // The controller is created once and lives as long as the tree, while the
+  // props its options close over can change on any render. Handing it this
+  // render's options in a layout effect keeps it current before any key event.
+  useIsomorphicLayoutEffect(() => {
+    keyboardDrag.configure(keyboardDragOptions)
+  })
   useEffect(() => keyboardDrag.register(), [keyboardDrag])
 
   const startDrag = useCallback(
@@ -1240,12 +1267,10 @@ const ReactSortableTreeInner = <TData,>(
 
   /**
    * Handed to the wrapped DnD components as one stable object.
-   *
-   * Seeded with the first render's values so the wrapped components are usable
-   * before any effect has run, then refreshed in a layout effect — which lands
-   * before any pointer event can reach them.
+   * The rows' first render can already need them: with a drag in progress,
+   * collecting `canDrop` calls into `canDrop` here.
    */
-  const dndHandlersRef = useRef<TreeDndHandlers<TData>>({
+  const getDndHandlers = useLatestValue<TreeDndHandlers<TData>>({
     canNodeHaveChildren,
     canDrop,
     maxDepth,
@@ -1255,31 +1280,12 @@ const ReactSortableTreeInner = <TData,>(
     drop,
     dragHover,
   })
-  useIsomorphicLayoutEffect(() => {
-    dndHandlersRef.current = {
-      canNodeHaveChildren,
-      canDrop,
-      maxDepth,
-      keyboard: keyboardDrag,
-      startDrag,
-      endDrag,
-      drop,
-      dragHover,
-    }
-  })
-  const getDndHandlers = useCallback(() => dndHandlersRef.current, [])
 
   /*
    * Wrapped components. Memoized on the renderer, tree id and dnd type only —
    * every other input reaches them through `getDndHandlers`, so their component
    * identity survives a parent re-render and rows are updated, not remounted.
-   *
-   * `react-hooks/refs` flags these because `getDndHandlers` reads a ref and is
-   * passed to a function during render. The lint cannot see that the wrappers
-   * only *store* it and call it from drag events; nothing here reads the ref
-   * while rendering. Covered by the render-stability and drag-and-drop tests.
    */
-  /* oxlint-disable react-hooks/refs */
   const nodeContentRenderer = useMemo(
     () => wrapSource(NodeContent, dndType, getDndHandlers),
     [NodeContent, dndType, getDndHandlers]
@@ -1294,7 +1300,6 @@ const ReactSortableTreeInner = <TData,>(
     () => wrapTarget(TreeNodeRendererBase, treeId, dndType, getDndHandlers),
     [TreeNodeRendererBase, treeId, dndType, getDndHandlers]
   )
-  /* oxlint-enable react-hooks/refs */
 
   const getRows = useCallback(
     (rowTreeData: TreeItem<TData>[]) =>
@@ -1837,7 +1842,10 @@ const ReactSortableTreeInner = <TData,>(
   // Get indices for rows that match the search conditions
   const matchKeys = useMemo(() => {
     const keys: Record<TreeKey, number> = {}
-    for (const [i, { path }] of searchMatches.entries()) {
+    // Destructured in the body: the React Compiler rejects a destructuring
+    // `for…of` binding and would skip the whole component.
+    for (const entry of searchMatches.entries()) {
+      const [i, { path }] = entry
       const lastKey = path.at(-1)
       if (lastKey !== undefined) {
         keys[lastKey] = i
