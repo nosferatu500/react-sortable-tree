@@ -29,10 +29,9 @@ import type { BabelFileResult } from '@babel/core'
  * an LVal, which the compiler requires. NodeRendererDefault, TreeNodeComponent,
  * PlaceholderRendererDefault and TreePlaceholder come out unmemoized, and the
  * bundle shrinks ~10 kB. Forcing the compiler onto @babel/types 8 does not
- * help. The build succeeds, so this is invisible unless the output is checked.
- * Retest before upgrading by counting `const $ = c(<n>)` (one per memoized
- * component or hook) in lib/index.js against a Babel 7 build, or pass the
- * compiler a `logger` and look for `CompileError`.
+ * help. The `panicThreshold` below turns this into a build failure; without it
+ * the build succeeds and the loss shows only in the output. To retest, bump
+ * @babel/core and run `npm run build`.
  */
 export interface ReactCompilerPlugin {
   name: string
@@ -71,7 +70,12 @@ export const reactCompilerPlugin = (): ReactCompilerPlugin => ({
         browserslistConfigFile: false,
         sourceMaps: true,
         parserOpts: { plugins: parserPlugins },
-        plugins: [['babel-plugin-react-compiler', {}]],
+        // Fail on any function the compiler gives up on, instead of shipping it
+        // unmemoized without a word. Opting out with 'use no memo' is a skip,
+        // not an error, so the deliberate opt-outs in dnd-manager still build.
+        plugins: [
+          ['babel-plugin-react-compiler', { panicThreshold: 'all_errors' }],
+        ],
       })
 
       return result?.code ? { code: result.code, map: result.map } : null
