@@ -32,7 +32,12 @@ benchmark/.sizework
 yarn-error.log
 
 .vscode
+.agents/
+.claude/
 .nvmrc
 
 storybook-static/
 /benchmark/.repro
+AGENTS.md
+HANDOFF.md
+skills-lock.json
