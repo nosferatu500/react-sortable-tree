@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { SortableTree, type CanDropParams, type TreeItem } from '../../../src'
+import { type CanDropParams, SortableTree, type TreeItem } from '../../../src'
 
 const data = [
   {

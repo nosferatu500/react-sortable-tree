@@ -1,7 +1,7 @@
 /** Dumps every DevTools metric delta for one scenario, to pick honest counters. */
-import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { extname, dirname, join } from 'node:path'
+import { createServer } from 'node:http'
+import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 

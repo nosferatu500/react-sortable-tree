@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import {
-  SortableTree,
   addNodeUnderParent,
   defaultGetNodeKey,
   removeNodeAtPath,
+  SortableTree,
   type TreeItem,
 } from '../../../src'
 

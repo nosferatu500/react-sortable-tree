@@ -1,9 +1,9 @@
+import { Tree } from '@minoru/react-dnd-treeview'
 import React, { useRef, useSyncExternalStore } from 'react'
-import { createRoot } from 'react-dom/client'
-import { flushSync } from 'react-dom'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
-import { Tree } from '@minoru/react-dnd-treeview'
+import { flushSync } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import {
   afterPaint,
   domNodeCount,
@@ -15,8 +15,8 @@ import {
   register,
   timed,
 } from './bench-core.js'
+import { ROW_HEIGHT, VIEWPORT } from './layout.js'
 import { createStore } from './store.js'
-import { VIEWPORT, ROW_HEIGHT } from './layout.js'
 
 const store = createStore([])
 let treeRef = null

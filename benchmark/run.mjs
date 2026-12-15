@@ -11,12 +11,12 @@
  * Each scenario runs RUNS times after a discarded warm-up; medians are reported
  * because a single slow first paint would otherwise dominate a mean.
  */
-import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { extname, dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
 import { cpus, totalmem } from 'node:os'
+import { dirname, extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 
 const here = dirname(fileURLToPath(import.meta.url))

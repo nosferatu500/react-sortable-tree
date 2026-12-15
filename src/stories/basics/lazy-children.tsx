@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import {
-  SortableTree,
   type GetTreeItemChildrenFn,
+  SortableTree,
   type TreeItem,
 } from '../../../src'
 

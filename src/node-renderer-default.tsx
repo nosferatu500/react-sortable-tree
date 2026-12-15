@@ -129,7 +129,6 @@ const renderHandle = <TData,>(
         <div className="rst__loadingCircle">
           {Array.from({ length: 12 }, (_, index) => (
             <div
-              // oxlint-disable-next-line react/no-array-index-key
               key={index}
               className={classnames(
                 'rst__loadingCirclePoint',

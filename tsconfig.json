@@ -29,6 +29,7 @@
    * built. Those are smoke tests over compiler output, not type tests. */
   "include": [
     "src",
+    "oxlint.config.ts",
     "tsdown.config.ts",
     "vitest.config.ts",
     "vitest.build.config.ts",

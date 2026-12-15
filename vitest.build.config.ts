@@ -1,4 +1,4 @@
-import { type ViteUserConfig, defineConfig } from 'vitest/config'
+import { defineConfig, type ViteUserConfig } from 'vitest/config'
 
 /**
  * Runs `test/` against the built bundle in `lib/`, which the main suite never

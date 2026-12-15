@@ -32,7 +32,6 @@ benchmark/.sizework
 yarn-error.log
 
 .vscode
-.eslintcache
 .nvmrc
 
 storybook-static/

@@ -36,8 +36,8 @@ import type {
   UnknownNodeData,
 } from './types'
 import {
-  type DepthAnnouncement,
   defaultTreeAnnouncements,
+  type DepthAnnouncement,
   type MoveAnnouncement,
   type TreeAnnouncements,
 } from './utils/announcements'
@@ -60,9 +60,9 @@ import {
 } from './utils/keyboard-drag'
 import { rowIdentity } from './utils/node-identity'
 import {
-  type FlatDataItem,
   changeNodeAtPath,
   find,
+  type FlatDataItem,
   getDescendantCount,
   getFlatDataFromTree,
   insertNode,
@@ -133,7 +133,7 @@ type OnDragStateChangedParams<TData> = {
   draggedNode: TreeItem<TData> | undefined
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 type AnyRenderer = React.ComponentType<any>
 
 /**
@@ -210,7 +210,8 @@ export type ReactSortableTreeProps<TData = UnknownNodeData> = {
   canDrop?: (params: CanDropParams<TData>) => boolean
   canNodeHaveChildren?: (node: TreeItem<TData>) => boolean
   shouldCopyOnOutsideDrop?:
-    ((params: ShouldCopyOnOutsideDropParams<TData>) => boolean) | boolean
+    | ((params: ShouldCopyOnOutsideDropParams<TData>) => boolean)
+    | boolean
   onVisibilityToggle?: (params: OnVisibilityToggleParams<TData>) => void
   dndType?: string
   onDragStateChanged?: (params: OnDragStateChangedParams<TData>) => void
@@ -888,7 +889,7 @@ const ReactSortableTreeInner = <TData,>(
    * only ever invoked from a key event — the same shape as `getDndHandlers`
    * below, and covered by the keyboard drag-and-drop tests.
    */
-  // eslint-disable-next-line react-hooks/refs
+  // oxlint-disable-next-line react-hooks/refs
   const [keyboardDrag] = useState(() =>
     createKeyboardDragController({
       isKeyboardDragging: () => isKeyboardDrag(manager),
@@ -1278,7 +1279,7 @@ const ReactSortableTreeInner = <TData,>(
    * only *store* it and call it from drag events; nothing here reads the ref
    * while rendering. Covered by the render-stability and drag-and-drop tests.
    */
-  /* eslint-disable react-hooks/refs */
+  /* oxlint-disable react-hooks/refs */
   const nodeContentRenderer = useMemo(
     () => wrapSource(NodeContent, dndType, getDndHandlers),
     [NodeContent, dndType, getDndHandlers]
@@ -1293,7 +1294,7 @@ const ReactSortableTreeInner = <TData,>(
     () => wrapTarget(TreeNodeRendererBase, treeId, dndType, getDndHandlers),
     [TreeNodeRendererBase, treeId, dndType, getDndHandlers]
   )
-  /* eslint-enable react-hooks/refs */
+  /* oxlint-enable react-hooks/refs */
 
   const getRows = useCallback(
     (rowTreeData: TreeItem<TData>[]) =>
@@ -1497,7 +1498,7 @@ const ReactSortableTreeInner = <TData,>(
           searchResult.newTreeData !== undefined || prev.ignoreOneTreeUpdate,
       }))
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Effect: Handle tree data changes from props
@@ -1703,7 +1704,7 @@ const ReactSortableTreeInner = <TData,>(
   // Runs after every render, like the focus effect below, because a move lands a
   // render after the drop. It cannot loop: the ref is cleared before the state
   // is set, so the next render returns at the first line.
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- honoured by oxlint too; the `oxlint-` prefix silenced only one of the two linters
+  // oxlint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const moved = pendingMoveFocusRef.current
     if (moved === undefined) return
@@ -1942,7 +1943,7 @@ const ReactSortableTreeInner = <TData,>(
   if (rows.length === 0) {
     const Placeholder = treePlaceholderRenderer
     list = (
-      // eslint-disable-next-line react-hooks/static-components
+      // oxlint-disable-next-line react-hooks/static-components
       <Placeholder treeId={treeId} drop={drop}>
         <PlaceholderContent />
       </Placeholder>

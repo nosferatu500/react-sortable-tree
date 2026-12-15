@@ -24,11 +24,11 @@
  * Run with: node benchmark/layout/horizontal-scroll.mjs
  * Needs `npm run build` first — it loads `lib/`, not `src/`.
  */
-import * as esbuild from 'esbuild'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import * as esbuild from 'esbuild'
 import puppeteer from 'puppeteer-core'
 
 const here = dirname(fileURLToPath(import.meta.url))

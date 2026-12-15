@@ -14,12 +14,12 @@
  * Run with: node benchmark/attribution/keyboard-cost.mjs
  * Needs `npm run bench:setup` first, so the fork under test is the current build.
  */
-import * as esbuild from 'esbuild'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { dirname, extname, join } from 'node:path'
-import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import * as esbuild from 'esbuild'
 import puppeteer from 'puppeteer-core'
 
 const here = dirname(fileURLToPath(import.meta.url))

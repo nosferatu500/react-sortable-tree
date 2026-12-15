@@ -5,11 +5,11 @@ import type {
   SearchData,
   TreeIndex,
   TreeItem,
-  UnknownNodeData,
   TreeKey,
   TreeNode,
   TreePath,
   TreePathInput,
+  UnknownNodeData,
 } from '../types'
 import { cloneWithIdentity, inheritIdentity } from './node-identity'
 
@@ -631,7 +631,8 @@ export const removeNode = <TData = UnknownNodeData>({
   getNodeKey,
   ignoreCollapsed = true,
 }: TreePathParams<TData>):
-  (FullTree<TData> & TreeNode<TData> & TreeIndex) | undefined => {
+  | (FullTree<TData> & TreeNode<TData> & TreeIndex)
+  | undefined => {
   let removedNode: TreeItem<TData> | undefined
   let removedTreeIndex: number | undefined
   let nextTreeData: TreeItem<TData>[]
@@ -797,7 +798,7 @@ export const addNodeUnderParent = <TData = UnknownNodeData>({
   }
 
   // `findAndInsert` sets `found` as a side effect, so it has to run first.
-  // eslint-disable-next-line unicorn/no-declarations-before-early-exit
+  // oxlint-disable-next-line unicorn-js/no-declarations-before-early-exit
   const nextTreeData = findAndInsert(treeData, 0)
   if (!found) {
     throw new Error('No node found with the given key.')

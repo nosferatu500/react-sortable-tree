@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { SortableTree, type TreeItem } from '../../../src'
+
 // In your own app, import the stylesheet once, anywhere:
 // import '@nosferatu500/react-sortable-tree/style.css'
 // (These stories import the component from source, so Vite picks the CSS up

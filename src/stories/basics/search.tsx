@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { SortableTree, type SearchData, type TreeItem } from '../../../src'
+import { type SearchData, SortableTree, type TreeItem } from '../../../src'
 
 const title = 'Hay'
 

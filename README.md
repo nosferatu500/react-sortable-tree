@@ -188,8 +188,8 @@ server-rendered HTML, and are minified and cached by your own build.
 ## Quick start
 
 ```tsx
-import { useState } from 'react'
 import { SortableTree, TreeItem } from '@nosferatu500/react-sortable-tree'
+import { useState } from 'react'
 import '@nosferatu500/react-sortable-tree/style.css'
 
 const initialData: TreeItem[] = [
@@ -679,8 +679,8 @@ The library includes a File Explorer theme example in the Storybook demos:
 ```tsx
 import { SortableTree } from '@nosferatu500/react-sortable-tree'
 import {
-  fileExplorerTheme,
   FILE_EXPLORER_THEME_CLASS,
+  fileExplorerTheme,
 } from './themes/file-explorer'
 
 function FileTree() {

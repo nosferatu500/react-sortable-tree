@@ -6,9 +6,9 @@
  * starts well inside the container and its right-hand button falls outside it.
  * That button is what the check tries to reach.
  */
+import { SortableTree } from '@rst'
 import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { SortableTree } from '@rst'
 import '@rst/style.css'
 
 const deep = (depth) =>

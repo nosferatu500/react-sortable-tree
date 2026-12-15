@@ -6,9 +6,9 @@
  * React the library's peer range allows.
  */
 import React from 'react'
-import ReactDOM from 'react-dom'
 import { DndProvider } from 'react-dnd'
 import { HTML5Backend } from 'react-dnd-html5-backend'
+import ReactDOM from 'react-dom'
 import { SortableTreeWithoutDndContext } from 'react-sortable-tree'
 import 'react-sortable-tree/style.css'
 import {
@@ -21,8 +21,8 @@ import {
   register,
   timed,
 } from '../harness/bench-core.js'
+import { ROW_HEIGHT, VIEWPORT } from '../harness/layout.js'
 import { createStore } from '../harness/store.js'
-import { VIEWPORT, ROW_HEIGHT } from '../harness/layout.js'
 
 const store = createStore([])
 

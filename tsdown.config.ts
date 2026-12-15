@@ -1,4 +1,4 @@
-import { type UserConfig, defineConfig } from 'tsdown'
+import { defineConfig, type UserConfig } from 'tsdown'
 
 /**
  * CSS is emitted as a real stylesheet (`lib/styles.css`) by @tsdown/css, which

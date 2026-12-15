@@ -1,14 +1,14 @@
 import React, { useState } from 'react'
 import {
-  SortableTree,
-  type TreeItem,
   defaultGetNodeKey,
   removeNodeAtPath,
+  SortableTree,
+  type TreeItem,
 } from '../../index'
 import {
-  fileExplorerTheme,
-  FILE_EXPLORER_THEME_CLASS,
   FILE_EXPLORER_DARK_CLASS,
+  FILE_EXPLORER_THEME_CLASS,
+  fileExplorerTheme,
 } from './file-explorer'
 
 const initialTreeData: TreeItem[] = [
@@ -81,7 +81,7 @@ const initialTreeData: TreeItem[] = [
 // Rendered verbatim in the story as a usage snippet. The `{...}` braces are
 // literal JSX being shown to the reader, not interpolations — hence the
 // disabled rule.
-/* eslint-disable unicorn/no-incorrect-template-string-interpolation */
+/* oxlint-disable unicorn-js/no-incorrect-template-string-interpolation */
 const USAGE_SAMPLE = `import { fileExplorerTheme, FILE_EXPLORER_THEME_CLASS } from './themes/file-explorer'
 
 <div className={FILE_EXPLORER_THEME_CLASS}>
@@ -99,7 +99,7 @@ const USAGE_SAMPLE = `import { fileExplorerTheme, FILE_EXPLORER_THEME_CLASS } fr
     }
   />
 </div>`
-/* eslint-enable unicorn/no-incorrect-template-string-interpolation */
+/* oxlint-enable unicorn-js/no-incorrect-template-string-interpolation */
 
 const FileExplorer: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')

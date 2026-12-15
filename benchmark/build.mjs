@@ -4,17 +4,17 @@
  * Everything is built the way an application would build it: production React,
  * minified, tree-shaken.
  */
-import * as esbuild from 'esbuild'
-import { brotliCompressSync, gzipSync } from 'node:zlib'
 import {
+  existsSync,
   mkdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
-  existsSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { brotliCompressSync, gzipSync } from 'node:zlib'
+import * as esbuild from 'esbuild'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const dist = join(here, 'dist')

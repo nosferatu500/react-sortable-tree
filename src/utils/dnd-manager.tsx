@@ -32,7 +32,7 @@ type CanDropArgs<TData> = {
   nextTreeIndex: number
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 type AnyComponent = React.ComponentType<any>
 
 interface DragItem<TData> {
@@ -152,7 +152,7 @@ function useCombinedRefs<T>(...refs: (Ref<T> | undefined)[]) {
         if (typeof ref === 'function') {
           ref(handle)
         } else {
-          // eslint-disable-next-line react-hooks/immutability
+          // oxlint-disable-next-line react-hooks/immutability
           ref.current = handle
         }
       }
@@ -168,7 +168,7 @@ function useCombinedRefs<T>(...refs: (Ref<T> | undefined)[]) {
         }
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
+    // oxlint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
     refs
   )
 }
@@ -178,7 +178,7 @@ export const wrapSource = <TData = UnknownNodeData,>(
   dndType: string,
   getHandlers: GetTreeDndHandlers<TData>
 ): AnyComponent => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   const DraggableSource: React.FC<any> = (props) => {
     'use no memo'
     // Keeps the drag callbacks free of per-render props without re-running
@@ -279,7 +279,7 @@ export const wrapPlaceholder = <TData = UnknownNodeData,>(
   dndType: string,
   getHandlers: GetTreeDndHandlers<TData>
 ): AnyComponent => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   const DroppablePlaceholder: React.FC<any> = (props) => {
     'use no memo'
     const [{ isOver, canDrop }, dropRef] = useDrop<
@@ -541,7 +541,7 @@ export const wrapTarget = <TData = UnknownNodeData,>(
   dndType: string,
   getHandlers: GetTreeDndHandlers<TData>
 ): AnyComponent => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any
   const DroppableTarget: React.FC<any> = (props) => {
     'use no memo'
     const nodeRef = useRef<HTMLElement>(null)

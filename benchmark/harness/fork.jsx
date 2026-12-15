@@ -1,12 +1,12 @@
-import React, { useSyncExternalStore } from 'react'
-import { createRoot } from 'react-dom/client'
-import { flushSync } from 'react-dom'
 import { DndProvider } from '@nosferatu500/react-dnd'
 import { HTML5Backend } from '@nosferatu500/react-dnd-html5-backend'
 import {
   SortableTreeWithoutDndContext,
   withTreeKeyboard,
 } from '@nosferatu500/react-sortable-tree'
+import React, { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import '@nosferatu500/react-sortable-tree/style.css'
 import {
   afterPaint,
@@ -18,8 +18,8 @@ import {
   register,
   timed,
 } from './bench-core.js'
+import { ROW_HEIGHT, VIEWPORT } from './layout.js'
 import { createStore } from './store.js'
-import { VIEWPORT, ROW_HEIGHT } from './layout.js'
 
 // What the README tells consumers who supply their own provider to do, so the
 // page measures the keyboard-capable configuration rather than a pointer-only

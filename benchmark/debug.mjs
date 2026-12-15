@@ -1,7 +1,7 @@
 /** Ad-hoc check that each harness really renders rows before trusting timings. */
-import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { extname, dirname, join } from 'node:path'
+import { createServer } from 'node:http'
+import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 

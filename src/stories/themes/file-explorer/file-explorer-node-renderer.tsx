@@ -352,7 +352,6 @@ const FileExplorerNodeRenderer: React.FC<FileExplorerNodeRendererProps> = ({
       // and the toolbar buttons and interactive elements may not nest. The
       // backend notices those descendants and gives it `role="group"` rather
       // than `role="button"`, plus `aria-roledescription="draggable item"`.
-      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={rovingTabIndex(isActiveRow)}
       aria-label={dragLabel(nodeTitle)}
       style={{ height: '100%' }}>
